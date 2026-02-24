@@ -1,0 +1,34 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "share": "disabled",
+  "enabled_providers": [
+    "ollama-cloud"
+  ],
+  "permission": {
+    "bash": "ask",
+    "webfetch": "ask",
+    "websearch": "ask"
+  },
+  "mcp": {
+    "the_answer_mcp": {
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "the-answer-mcp-server"
+      ]
+    },
+    "terraform_mcp": {
+      "type": "local",
+      "command": [
+        "docker",
+        "run",
+        "--rm",
+        "-i",
+        "hashicorp/terraform-mcp-server:0.4.0"
+      ]
+    }
+  }
+}
